@@ -40,26 +40,26 @@ Let $x_0$ be a clean training image, represented as an array of numbers. Let $x_
 
 The lecture specifies the transition
 
-$$
+<d-math block>
 q(x_t\mid x_{t-1})=
 \mathcal{N}\!\left(x_t;\sqrt{1-\beta_t}\,x_{t-1},\beta_t I\right).
-$$
+</d-math>
 
 An equivalent way to read it is as an instruction for constructing the next image:
 
-$$
+<d-math block>
 x_t=\underbrace{\sqrt{1-\beta_t}\,x_{t-1}}_{\text{retain some signal}}
 +\underbrace{\sqrt{\beta_t}\,\epsilon_t}_{\text{add fresh noise}},
 \qquad \epsilon_t\sim\mathcal{N}(0,I).
-$$
+</d-math>
 
 The number $\beta_t$ controls how much noise is introduced at this step. The identity matrix $I$ means the newly sampled noise is independent across coordinates and has the same variance in each coordinate. It does **not** mean that the pixels of the image itself are independent.
 
 For a scalar example, suppose one coordinate is $0.8$, $\beta_t=0.01$, and the sampled noise coordinate is $-0.5$. Its new value is
 
-$$
+<d-math block>
 \sqrt{0.99}(0.8)+\sqrt{0.01}(-0.5)\approx 0.746.
-$$
+</d-math>
 
 This is only one coordinate and one step. Across an image, every coordinate receives its own random perturbation. Across many steps, the original structure becomes harder to recognize.
 
@@ -67,9 +67,9 @@ This is only one coordinate and one step. Across an image, every coordinate rece
 
 If we only added noise repeatedly, its variance would keep accumulating. The factor $\sqrt{1-\beta_t}$ also reduces the previous signal. To check the scale, imagine that a coordinate already has variance 1 and is independent of the fresh noise. After one step its variance is
 
-$$
+<d-math block>
 (1-\beta_t)\cdot 1+\beta_t\cdot 1=1.
-$$
+</d-math>
 
 Thus the standard Gaussian is preserved by this transition. With enough accumulated corruption, the dependence on the initial image becomes small, and the terminal distribution can be approximated by $\mathcal{N}(0,I)$. This approximation depends on the noise schedule; choosing an arbitrary small number of steps does not automatically erase the image.
 
@@ -86,9 +86,9 @@ Thus the standard Gaussian is preserved by this transition. With enough accumula
 
 The full forward trajectory is written as
 
-$$
+<d-math block>
 q(x_{1:T}\mid x_0)=\prod_{t=1}^{T}q(x_t\mid x_{t-1}).
-$$
+</d-math>
 
 This is a Markov chain: to construct the next state, we only need the current state. The product gives the probability density of a complete trajectory, conditioned on its starting image. In the fixed-schedule setup used here, no neural network is needed to run this direction.
 
@@ -102,16 +102,16 @@ Even for a noisy training image, several clean images could plausibly explain wh
 
 This explains the unknown reverse distribution highlighted on slide 14:
 
-$$
+<d-math block>
 q(x_{t-1}\mid x_t).
-$$
+</d-math>
 
 Knowing the forward rule does not directly give us this distribution. Bayes' rule makes the missing ingredient visible:
 
-$$
+<d-math block>
 q(x_{t-1}\mid x_t)
 =\frac{q(x_t\mid x_{t-1})\,q(x_{t-1})}{q(x_t)}.
-$$
+</d-math>
 
 We know the corruption rule, but the noisy data distributions also depend on the unknown structure of real images. Learning the reverse direction is where the model acquires that structure.
 
@@ -119,10 +119,10 @@ We know the corruption rule, but the noisy data distributions also depend on the
 
 The lecture models a reverse step as
 
-$$
+<d-math block>
 p_\theta(x_{t-1}\mid x_t)=
 \mathcal{N}\!\left(x_{t-1};\mu_\theta(x_t,t),\Sigma_\theta(x_t,t)\right).
-$$
+</d-math>
 
 The mean $\mu_\theta$ describes where the next state should be centered. The covariance describes uncertainty around that center. Implementations can learn the covariance or prescribe it; we do not need both to be neural-network outputs to understand the mechanism.
 
@@ -136,10 +136,10 @@ The useful trick is that **we create the corruption ourselves**. During training
 
 Slide 20 expresses this through a noise-prediction loss:
 
-$$
+<d-math block>
 \mathbb{E}_{t,x_0,\epsilon}
 \left[w_t\,\|\epsilon-\epsilon_\theta(x_t,t)\|^2\right].
-$$
+</d-math>
 
 Here $\epsilon_\theta$ is the network's predicted noise, $\epsilon$ is the sampled target, and $w_t$ weights the contribution of a noise level. A common simplified objective sets these weights to 1. This is the DDPM formulation associated with Ho et al. (2020), rather than a verbatim description of the 2015 paper.<d-cite key="ho2020ddpm"></d-cite>
 
@@ -177,15 +177,15 @@ After training, the network parameters are fixed. To generate an image, we use t
 
 The joint model on slide 15 summarizes these operations:
 
-$$
+<d-math block>
 p_\theta(x_{0:T})=p(x_T)\prod_{t=1}^{T}p_\theta(x_{t-1}\mid x_t).
-$$
+</d-math>
 
 Each individual step is simple to sample. Together, the steps can define a complicated distribution over final images. Integrating out the intermediate states gives the image distribution:
 
-$$
+<d-math block>
 p_\theta(x_0)=\int p_\theta(x_{0:T})\,dx_1\cdots dx_T.
-$$
+</d-math>
 
 The distinction between training and generation is essential:
 
@@ -206,9 +206,9 @@ Slide 16 asks whether we really need to perform every denoising step on pixels. 
 
 An autoencoder offers a smaller representation:
 
-$$
+<d-math block>
 z_0=E(x),\qquad \hat{x}=D(z_0).
-$$
+</d-math>
 
 Latent diffusion applies the noising and denoising process to $z$, then decodes the final clean latent into an image. The encoder is used to prepare training representations; ordinary generation can start from latent noise without encoding an existing image. This is the motivation for the latent diffusion approach of Rombach et al.<d-cite key="rombach2022latent"></d-cite>
 
@@ -222,9 +222,9 @@ Slide 17 adds text to the latent diffusion diagram. Unconditional generation ask
 
 Let $c$ denote a representation of the prompt. The reverse model now has the form
 
-$$
+<d-math block>
 p_\theta(z_{t-1}\mid z_t,c),
-$$
+</d-math>
 
 or, in a noise-prediction parameterization, $\epsilon_\theta(z_t,t,c)$. The prompt supplies information used throughout denoising. For example, “a red bicycle in the snow” should favor different image content from “a blue boat on a lake.” Training on image-text pairs lets the model learn these associations.
 
@@ -244,27 +244,27 @@ This short derivation expands the forward-process slide; it is not needed for th
 
 Define $\alpha_t=1-\beta_t$ and $\bar\alpha_t=\prod_{s=1}^{t}\alpha_s$. Expanding two noising steps gives
 
-$$
+<d-math block>
 x_2=\sqrt{\alpha_2\alpha_1}\,x_0
 +\sqrt{\alpha_2\beta_1}\,\epsilon_1
 +\sqrt{\beta_2}\,\epsilon_2.
-$$
+</d-math>
 
 Because the two noise draws are independent Gaussians, their combined variance is
 
-$$
+<d-math block>
 \alpha_2\beta_1+\beta_2
 =\alpha_2(1-\alpha_1)+(1-\alpha_2)
 =1-\alpha_1\alpha_2.
-$$
+</d-math>
 
 Repeating the argument yields
 
-$$
+<d-math block>
 x_t=\sqrt{\bar\alpha_t}\,x_0
 +\sqrt{1-\bar\alpha_t}\,\epsilon,
 \qquad \epsilon\sim\mathcal{N}(0,I).
-$$
+</d-math>
 
 This equality is in distribution: the single $\epsilon$ represents the accumulated noise, not just the final incremental draw. It lets us construct an input at a selected noise level without simulating every earlier step. A training iteration can sample an image, a time, and a noise array, then form $x_t$ and evaluate the loss directly. Sampling a generated image still requires a reverse procedure.
 
