@@ -136,7 +136,7 @@
     - Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/linear_factors.html">Deep learning book</a>, Ch. 13
     - Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/autoencoders.html">Deep learning book</a>, Ch. 14
   slides: "/dgm-fall-2026/assets/lectures/Lecture_13_Generative.pdf"
-  notes:
+  notes: "/dgm-fall-2026/notes/lecture-13/"
 
 - date: 10/27
   lecturer: Prof. Lengerich
@@ -147,7 +147,7 @@
     - Goodfellow et al., <a href="http://www.deeplearningbook.org/">Deep learning book</a>, Ch. 20.9-10
     - Goodfellow et al., <a href="http://papers.nips.cc/paper/5423-generative-adversarial-nets">Generative Adversarial Nets</a>
     - Arora., <a href="http://www.offconvex.org/2017/03/15/GANs/">Generative Adversarial Networks (GANs), Some Open Questions</a>
-  notes:
+  notes: "/dgm-fall-2026/notes/lecture-14/"
 
 - date: 10/29
   lecturer: Prof. Lengerich
@@ -169,7 +169,7 @@
     - Goodfellow et al., <a href="https://www.deeplearningbook.org/contents/rnn.html">Deep learning book</a>, Ch. 10
     - Hochreiter and Schmidhuber, <a href="https://www.bioinf.jku.at/publications/older/2604.pdf">Long Short-Term Memory</a>
   slides: "/dgm-fall-2026/assets/lectures/Lecture_16_RNNs.pdf"
-  notes:
+  notes: "/dgm-fall-2026/notes/lecture-16/"
 
 - date: 11/5
   lecturer: Prof. Lengerich
@@ -194,7 +194,7 @@
     - Raschka, <a href="https://www.youtube.com/watch?v=YSAkgEarBGE&list=PLTKMiZHVd_2Licpov-ZK24j6oUnbhiPkm">Build an LLM from Scratch 4</a> (video)
     - Karpathy, <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Let's Build GPT from Scratch </a>(video)
   slides: "/dgm-fall-2026/assets/lectures/Lecture_18_GPT.pdf"
-  notes:
+  notes: "/dgm-fall-2026/notes/lecture-18/"
 
 - date: 11/12
   lecturer: Prof. Lengerich
@@ -204,7 +204,7 @@
     - Liu et al., <a href="https://arxiv.org/abs/2405.04434">DeepSeekV2 A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a>
     - Liu et al., <a href="https://arxiv.org/abs/2412.19437">DeepSeekV3 Technical Report</a>
   slides: "/dgm-fall-2026/assets/lectures/Lecture_19_Pretraining.pdf"
-  notes:
+  notes: "/dgm-fall-2026/notes/lecture-19/"
   logistics: We'll first finish GPT Architectures, picking up from slide 18 of the 11/10 lecture
 
 - date: 11/17
@@ -216,7 +216,7 @@
     - Ouyang et al., <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a>
     - 'Rafailov et al., <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>'
   slides: "/dgm-fall-2026/assets/lectures/Lecture_20_Posttraining.pdf"
-  notes:
+  notes: "/dgm-fall-2026/notes/lecture-20/"
   logistics: We'll start with the challenges of MLE-based training (KL, entropy, decoding), moved from 11/12
 
 - date: 11/19
@@ -227,7 +227,7 @@
     - 'Guo et al., <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a>'
   logistics: HW4 due Fri 11/20
   slides: "/dgm-fall-2026/assets/lectures/Lecture_21_Reasoning.pdf"
-  notes:
+  notes: "/dgm-fall-2026/notes/lecture-21/"
 
 - date: 11/24
   lecturer: Prof. Lengerich
@@ -237,7 +237,7 @@
     - 'Houlsby et al., <a href="https://arxiv.org/abs/1902.00751">Parameter-Efficient Transfer Learning for NLP</a>'
     - Li & Liang, <a href="https://arxiv.org/abs/2101.00190">Prefix-tuning - Optimizing continuous prompts for generation</a>
   slides: "/dgm-fall-2026/assets/lectures/Lecture_22_FineTuning.pdf"
-  notes:
+  notes: "/dgm-fall-2026/notes/lecture-22/"
 
 - title: "Module 5: Student Presentations & Wrap-up"
 
