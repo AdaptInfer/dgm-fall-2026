@@ -1,0 +1,33 @@
+name: Publish to adaptinfer.org
+
+# After each push to main (e.g. a merged pull request), ask the lab website
+# (AdaptInfer/website) to redeploy. Its deploy workflow builds this repo into
+# https://adaptinfer.org/dgm-fall-2026. Replaces the old manual deploy.sh.
+#
+# Needs the repository secret LAB_SITE_DISPATCH_TOKEN: a fine-grained token
+# with access to AdaptInfer/website and "Contents: Read and write" permission.
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger lab website deploy
+        env:
+          GH_TOKEN: ${{ secrets.LAB_SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::LAB_SITE_DISPATCH_TOKEN is not set; adaptinfer.org was not updated."
+            exit 1
+          fi
+          gh api repos/AdaptInfer/website/dispatches \
+            -f event_type=course-updated \
+            -f "client_payload[sha]=${{ github.sha }}"
+          echo "Requested deploy of adaptinfer.org for ${{ github.sha }}"
