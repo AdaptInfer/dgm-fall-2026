@@ -1,0 +1,5 @@
+# Changes to GitHub workflows and repo settings need Ben's review.
+# The "Publish to adaptinfer.org" workflow uses a token that can write to the
+# lab website, so a merged workflow change could misuse it. Lecture notes and
+# other course content are not listed here and merge as before.
+/.github/ @blengerich
